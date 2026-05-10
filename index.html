@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VR Escape Room</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    
+    <div id="start-screen" class="screen active">
+      <h1 class="game-title">THE ESCAPE ROOM</h1>
+      <div class="player-info-container">
+        <input type="text" id="player-name-input" placeholder="Enter your name" autocomplete="off" />
+        <p class="subtitle-text">Find clues. Solve puzzles. Escape.</p>
+      </div>
+
+      <button id="start-btn" onclick="startGame()">ENTER ROOM</button>
+    </div>
+    
+    <div id="video-container">
+      <video id="intro-video" preload="auto" playsinline webkit-playsinline>
+        <source src="/video/intro.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div id="outro-container">
+      <video id="outro-video" preload="auto" playsinline webkit-playsinline>
+        <source src="/video/outro.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+
+
+    <div id="ui-layer">
+
+      <!-- Mute Button -->
+      <button id="mute-btn">🔊</button>
+
+      <!-- HUD -->
+      <div id="hud" class="screen">
+        <div id="crosshair"></div>
+        <div id="timer-container">
+          <div id="timer">05:00</div>
+        </div>
+        <div id="inventory-container">
+          <h3>Inventory</h3>
+          <ul id="inventory-list">
+            <!-- Items appear here -->
+          </ul>
+        </div>
+        <div id="hint-popup" class="hidden">
+          <p id="hint-text">Hint goes here</p>
+        </div>
+        <div id="message-toast" class="hidden">
+          <p id="message-text"></p>
+        </div>
+      </div>
+
+      <!-- Password Puzzle UI -->
+      <div id="keypad-screen" class="screen">
+        <div class="keypad-container" style="background: rgba(15,15,20, 0.95); padding: 3rem; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+          <h2 style="margin-bottom: 20px; font-weight: 300; font-size: 1.5rem; letter-spacing: 2px;">SECURE LOCKBOX</h2>
+          <input type="text" id="password-input" placeholder="CODE" maxlength="4" autocomplete="off" />
+          <div class="input-actions" style="display: flex; gap: 10px; margin-top: 20px;">
+            <button id="submit-pwd-btn" class="enter-btn">Submit</button>
+            <button id="close-keypad-btn">Close</button>
+          </div>
+          <p id="pwd-error-msg" style="color: #ff3366; margin-top: 15px; font-weight: bold; opacity: 0; transition: opacity 0.3s;">Wrong password</p>
+        </div>
+      </div>
+
+      <!-- End Screen -->
+      <div id="end-screen" class="screen hidden">
+        <h1 id="end-title">Game Over</h1>
+        <p id="end-message">You ran out of time.</p>
+        <button id="restart-btn">Try Again</button>
+      </div>
+    </div>
+
+    <!-- Level Transition Overlay -->
+    <div id="level-overlay">
+        <div id="level-announcement">
+            <h1 id="level-name">LEVEL 1</h1>
+        </div>
+    </div>
+
+    <div id="death-screen" class="hidden">
+        <div id="death-content">
+            <h1 id="death-title">YOU DIED</h1>
+            <p id="death-msg">The sanctuary claimed your soul.</p>
+        </div>
+    </div>
+    
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
